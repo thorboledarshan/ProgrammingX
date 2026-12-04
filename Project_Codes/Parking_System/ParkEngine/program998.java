@@ -1,0 +1,182 @@
+/* 
+    ParkingLot Automation System
+
+    Step 1 : Create required enums
+    Step 2 : Vehicle Hierarchy creation
+    Step 3 : VehicleFactory creation(Factory creation)
+    Step 4 : ParkingSpot Hirrarchy
+    Step 5 : ParkingObserver class
+    Step 6 : ParkingFloor class
+    Step 7 : ParkingDisplayBoard class (Observer pattern)
+    Step 8 : ParkingStrategy class (Strategy pattern)
+    Step 9 : PricingStategy class (Strategy pattern)
+    Step 10 : PaymentStrategy class
+    Step 11 : ParkingTicket class
+    Step 12 : EntryGate class
+    Step 13 : ExitGate class
+    Step 14 : ParkingLot class(Singleton Pattern)
+    Step 15 : Main class (Controller)
+
+
+*/
+
+import java.util.*;
+import java.time.Duration;
+import java.time.LocalDateTime;
+
+////////////////////////////////////////////////////////////////////
+// Step 1 : Create enums
+// It is used to create fixed constants which are required
+// throughout the project.
+////////////////////////////////////////////////////////////////////
+
+//Represents differnet types of vehicles supported by project
+enum VehicleType
+{
+    BIKE,
+    CAR,
+    TRUCK
+}
+
+//Represents different type of parking spots
+enum SpotType
+{
+    BIKE,
+    CAR,
+    TRUCK
+}
+
+//Represents current state of parking ticket
+enum TicketStatus
+{
+    ACTIVE,
+    CLOSED
+}
+
+////////////////////////////////////////////////////////////////////
+// Step 2 : Create Vehicle class hierarchy
+// It is used to create multiple types of classes which represents 
+// the type of vahicles.
+// Concepts : Abstractin,Inheritance,Polymorphism,Encapsulation
+////////////////////////////////////////////////////////////////////
+
+//class which represents a generic vehicle type
+abstract class Vehicle 
+{
+    //Abstracted(hidden) characterstics of class
+    private String vehicleNumber;
+
+    private VehicleType vehicleType;
+
+    //parameterized constructor
+    public Vehicle(String vehicleNumber, VehicleType vehicleType)
+    {
+        this.vehicleNumber = vehicleNumber;
+        this.vehicleType = vehicleType;
+    }
+
+    //concrete getter method
+    public String getVehicleNumber()
+    {
+        return this.vehicleNumber;
+    }
+
+    //concrete getter method
+    public VehicleType getVehicleType()
+    {
+        return this.vehicleType;
+    }
+
+    //every concrete class will provide its own defination
+    public abstract void display();
+
+}
+
+//class which represents the vehicletype as Bike
+class Bike extends Vehicle
+{
+    //parameterised constructor
+    public Bike(String vehicleNumber)
+    {
+        //calls vehicle class constructor
+        super(vehicleNumber,VehicleType.BIKE);
+    }
+
+    //Method overriding
+    @Override
+    public void display()
+    {
+        System.out.println("Bike : "+getVehicleNumber());
+    }
+}
+
+//class which represents the vehicletype as Car
+class Car extends Vehicle
+{
+    //parameterised constructor
+    public Car(String vehicleNumber)
+    {
+        //calls vehicle class constructor
+        super(vehicleNumber,VehicleType.CAR);
+    }
+
+    //Method overriding
+    @Override
+    public void display()
+    {
+        System.out.println("Car : "+getVehicleNumber());
+    }
+}
+
+//class which represents the vehicletype as Truck
+class Truck extends Vehicle
+{
+    //parameterised constructor
+    public Truck(String vehicleNumber)
+    {
+        //calls vehicle class constructor
+        super(vehicleNumber,VehicleType.TRUCK);
+    }
+
+    //Method overriding
+    @Override
+    public void display()
+    {
+        System.out.println("Truck : "+getVehicleNumber());
+    }
+}
+
+////////////////////////////////////////////////////////////////////
+// Step 3 : Create VehicleFactory class 
+// It is used to centralised the creation of vehicle objects.
+// Concepts : Factory Design Pattern
+////////////////////////////////////////////////////////////////////
+
+class VehicleFactory
+{
+    //create and returns the desired class object
+    public static Vehicle createVehicle(VehicleType type, String number)
+    {
+        switch(type)
+        {
+            case BIKE:
+                return new Bike(number);
+
+            case CAR:
+                return new Car(number);
+
+            case TRUCK:
+                return new Truck(number);
+
+            default:
+                throw new IllegalArgumentException("Invalid vehicle type");
+        }
+    }
+}
+class program998
+{
+    public static void main(String A[])
+    {
+
+    }
+}
